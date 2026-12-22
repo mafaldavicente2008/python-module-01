@@ -1,16 +1,16 @@
 class Plant():
-    def __init__(self, name: str, height: float, days: int) -> None:
+    def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
-        self._days = 0
+        self._age = 0
         self._height = 0.0
         self.set_height(height)
-        self.set_age(days)
+        self.set_age(age)
 
     def show(self) -> None:
-        print(f"{self._name}: {self._height}cm, {self._days} days old")
+        print(f"{self._name}: {self._height}cm, {self._age} days old")
 
     def age(self) -> None:
-        self._days += 1
+        self._age += 1
 
     def grow(self, tall: float) -> None:
         self._height = round(self._height + tall, 1)
@@ -19,7 +19,7 @@ class Plant():
         return self._height
 
     def get_age(self) -> int:
-        return self._days
+        return self._age
 
     def set_height(self, height: float) -> bool:
         if (height < 0):
@@ -28,11 +28,11 @@ class Plant():
         self._height = round(height, 1)
         return True
 
-    def set_age(self, days: int) -> bool:
-        if (days < 0):
+    def set_age(self, age: int) -> bool:
+        if (age < 0):
             print(f"{self._name}: Error, age can't be negative")
             return False
-        self._days = days
+        self._age = age
         return True
 
 
