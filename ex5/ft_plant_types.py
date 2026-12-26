@@ -75,7 +75,8 @@ class Tree(Plant):
         return self._trunk_diameter
 
     def produce_shade(self) -> None:
-        print(f"Tree {self._name} now produces a shade of {self._height}cm long and\
+        print(f"Tree {self._name} now produces a shade of \
+{self._height}cm long and\
  {self._trunk_diameter}cm wide.")
 
     def show(self) -> None:
