@@ -1,15 +1,21 @@
 class Plant():
     name: str
     height: float
-    age: int
+    days: int
 
-    def __init__(self, name: str, height: float, age: int) -> None:
+    def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
         self.height = height
-        self.age = age
+        self.days = days
 
     def show(self) -> None:
-        print(f"{self.name}: {self.height}cm, {self.age} days old")
+        print(f"{self.name}: {self.height}cm, {self.days} days old")
+
+    def age(self) -> None:
+        self.days += 1
+
+    def grow(self, tall: float) -> None:
+        self.height = round(self.height + tall, 1)
 
 
 def main() -> None:
@@ -21,9 +27,8 @@ def main() -> None:
     Rose.show()
     for i in range(7):
         print(f"=== Day {i + 1} ===")
-        growth = round(growth + 0.8, 1)
-        Rose.height = round(Rose.height + 0.8, 1)
-        Rose.age += 1
+        Rose.age()
+        Rose.grow(0.8)
         Rose.show()
     print(f"Growth this week: {growth}cm")
 
